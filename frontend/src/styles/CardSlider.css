@@ -1,0 +1,146 @@
+/* ============================
+   MODERN CARD SLIDER CONTAINER
+=============================== */
+.card-slider-container {
+  width: 95%;
+  margin: 50px auto;
+  text-align: center;
+}
+
+.card-slider-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  color: #1e293b;
+  letter-spacing: 0.5px;
+}
+
+/* ============================
+   SLIDER ROW
+=============================== */
+.card-slider {
+  display: flex;
+  gap: 25px;
+  overflow-x: auto;              /* smooth scroll slider */
+  scroll-behavior: smooth;
+  padding-bottom: 20px;
+  scrollbar-width: thin;
+  scrollbar-color: #888 transparent;
+
+  animation: slide-once 1.2s ease-out forwards;
+}
+
+/* Custom scrollbar for Chrome */
+.card-slider::-webkit-scrollbar {
+  height: 6px;
+}
+.card-slider::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 8px;
+}
+.card-slider::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Page load animation */
+@keyframes slide-once {
+  0% {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* ============================
+   CARD STYLE (GLASS EFFECT)
+=============================== */
+.card-item {
+  min-width: 240px;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(10px);
+  padding: 15px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  
+  text-align: center;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+
+  position: relative;
+  overflow: hidden;
+}
+
+/* Gradient overlay on hover */
+.card-item::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  height: 100%; width: 100%;
+  background: linear-gradient(135deg, #007bff55, #00c6ff55);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  border-radius: 16px;
+}
+
+/* Lift & glow on hover */
+.card-item:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+}
+
+.card-item:hover::before {
+  opacity: 1;
+}
+
+/* ============================
+   IMAGE STYLE
+=============================== */
+.card-item img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform 0.35s ease;
+}
+
+/* Image zoom on hover */
+.card-item:hover img {
+  transform: scale(1.1);
+}
+
+/* ============================
+   TEXT STYLING
+=============================== */
+.card-item h3 {
+  margin-top: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.card-item p {
+  font-size: 14px;
+  color: #475569;
+  margin-top: 6px;
+}
+
+/* ============================
+   RESPONSIVE
+=============================== */
+@media (max-width: 600px) {
+  .card-slider {
+    gap: 15px;
+  }
+  .card-item {
+    min-width: 200px;
+  }
+  .card-item img {
+    height: 130px;
+  }
+}
