@@ -2,11 +2,12 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Dashboard from "./pages/Dashboard";
 import Workers from "./pages/Workers";
-import Jobs from "./pages/Jobs";
+import Work from "./pages/Work";   // ⬅ renamed
 import Attendance from "./pages/Attendance";
 import Reports from "./pages/Reports";
 import "./styles/App.css";
 import "bootstrap/dist/css/bootstrap.min.css";
+
 
 
 function App() {
@@ -18,7 +19,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/workers" element={<Workers />} />
-            <Route path="/jobs" element={<Jobs />} />
+            <Route path="/work" element={<Work />} /> {/* ⬅ renamed */}
             <Route path="/attendance" element={<Attendance />} />
             <Route path="/reports" element={<Reports />} />
           </Routes>

@@ -1,7 +1,7 @@
 import React from "react";
 import "../styles/InfoSection.css";
 
-import image08 from "../assets/image08.jpg";
+import image10 from "../assets/image10.jpg";
 import { FaUserCheck, FaChartBar, FaClock, FaShieldAlt } from "react-icons/fa";
 
 function InfoSection() {
@@ -10,7 +10,7 @@ function InfoSection() {
 
       {/* Left Side Image */}
       <div className="info-image">
-        <img src={image08} alt="Work Management" />
+        <img src={image10} alt="Work Management" />
       </div>
 
       {/* Right Side Content */}
